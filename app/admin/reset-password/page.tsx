@@ -141,14 +141,14 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen bg-slate-955 flex flex-col justify-center items-center p-6 relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-6 relative overflow-hidden font-sans">
       <div className="absolute top-[10%] left-[10%] w-72 h-72 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[10%] right-[10%] w-72 h-72 bg-orange-500/10 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="w-full max-w-md z-10">
         <div className="glass p-8 md:p-10 rounded-3xl border border-white/5 shadow-2xl">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold font-heading text-white mb-2 font-heading">Choose New Password</h2>
+            <h2 className="text-3xl font-bold font-heading text-white mb-2">Choose New Password</h2>
             <p className="text-slate-400 text-sm">Please set your new secure login password</p>
           </div>
 

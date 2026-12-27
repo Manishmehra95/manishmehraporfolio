@@ -70,7 +70,7 @@ export default function Certificates({ certificates }: CertificatesProps) {
                       href={cert.credentialLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1.5 w-full py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-650 hover:text-slate-800 border border-slate-200/80 rounded-xl text-sm font-semibold transition-all"
+                      className="flex items-center justify-center gap-1.5 w-full py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-800 border border-slate-200/80 rounded-xl text-sm font-semibold transition-all"
                     >
                       Verify Credential <ExternalLink className="w-3.5 h-3.5" />
                     </a>

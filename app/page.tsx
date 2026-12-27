@@ -35,6 +35,12 @@ export async function generateMetadata() {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        openGraph: {
+          title: seo.title,
+          description: seo.description,
+          type: 'website',
+          ...(seo.openGraphImage ? { images: [{ url: seo.openGraphImage }] } : {}),
+        },
       };
     }
   } catch (e) {
@@ -84,8 +90,8 @@ async function getPortfolioData(): Promise<{ data: IPortfolioData | null; error:
       data: {
         hero: JSON.parse(JSON.stringify(hero)),
         profile: JSON.parse(JSON.stringify(profile)),
-        about: JSON.parse(JSON.stringify(about)),
-        contact: JSON.parse(JSON.stringify(contact)),
+        about: JSON.parse(JSON.stringify(about || {})),
+        contact: JSON.parse(JSON.stringify(contact || {})),
         seo: JSON.parse(JSON.stringify(seo)),
         settings: JSON.parse(JSON.stringify(settings || { theme: 'dark', visitorsCount: 0 })),
         skills: JSON.parse(JSON.stringify(skills)),
@@ -107,7 +113,7 @@ export default async function Home() {
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-slate-955 text-white flex flex-col items-center justify-center p-6 text-center font-sans">
+      <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center font-sans">
         <div className="max-w-md bg-slate-900 border border-white/10 p-8 rounded-3xl space-y-4">
           <h1 className="text-3xl font-bold font-heading text-brand-orange">Portfolio Initialization</h1>
           <p className="text-slate-300 text-sm leading-relaxed">

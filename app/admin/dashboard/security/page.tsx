@@ -128,7 +128,7 @@ export default function SecurityDashboard() {
           <div className="flex items-center gap-4">
             <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${
               twoFactorEnabled 
-                ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-450' 
+                ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' 
                 : 'bg-orange-500/10 border-orange-500/20 text-brand-orange'
             }`}>
               {twoFactorEnabled ? <ShieldCheck className="w-8 h-8" /> : <ShieldAlert className="w-8 h-8" />}
@@ -157,7 +157,7 @@ export default function SecurityDashboard() {
 
         {/* Global Messages */}
         {error && (
-          <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-405 rounded-xl text-sm flex items-center gap-2">
+          <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 shrink-0" />
             <span>{error}</span>
           </div>
@@ -186,7 +186,7 @@ export default function SecurityDashboard() {
                 <img src={setupData.qrCode} alt="2FA QR Code" className="w-48 h-48" />
               </div>
               <div className="space-y-4 flex-1">
-                <p className="text-sm text-slate-350 leading-relaxed">
+                <p className="text-sm text-slate-300 leading-relaxed">
                   If you cannot scan the QR code, you can manually enter the secret key into your authenticator app:
                 </p>
                 <div className="flex items-center gap-2">

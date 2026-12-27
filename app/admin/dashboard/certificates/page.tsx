@@ -7,6 +7,7 @@ import * as z from 'zod';
 import { AlertCircle, CheckCircle2, Loader2, Plus, Edit2, Trash2, X, Save } from 'lucide-react';
 import { ICertificate } from '@/types';
 import ImageUpload from '@/components/ImageUpload';
+import { getOptimizedImageUrl } from '@/lib/image';
 
 const certificateSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -143,7 +144,7 @@ export default function CertificatesDashboard() {
           className={`p-4 rounded-xl text-sm flex items-center gap-2 max-w-4xl ${
             message.type === 'success'
               ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-              : 'bg-red-500/10 border border-red-500/20 text-red-405'
+              : 'bg-red-500/10 border border-red-500/20 text-red-400'
           }`}
         >
           {message.type === 'success' ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
@@ -218,7 +219,7 @@ export default function CertificatesDashboard() {
             <div className="pt-4 border-t border-white/5">
               <ImageUpload
                 value={image || ''}
-                onChange={(url) => setValue('image', url)}
+                onChange={(url) => setValue('image', url, { shouldValidate: true })}
                 label="Certificate Copy/Badge Image"
               />
               {errors.image && <span className="text-xs text-rose-500 block mt-1">{errors.image.message}</span>}
@@ -228,7 +229,7 @@ export default function CertificatesDashboard() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-orange-655 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer focus:outline-none"
+                className="flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-orange-600 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer focus:outline-none"
               >
                 {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                 {editingId ? 'Update Certificate' : 'Save Certificate'}
@@ -250,7 +251,7 @@ export default function CertificatesDashboard() {
         {certificates.map((cert) => (
           <div key={cert._id} className="glass-card p-4 rounded-2xl flex flex-col justify-between font-sans">
             <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-slate-900 border border-white/5 relative">
-              <img src={cert.image} alt={cert.title} className="w-full h-full object-cover" />
+              <img src={getOptimizedImageUrl(cert.image, 600)} alt={cert.title} className="w-full h-full object-cover" />
             </div>
 
             <div className="px-2 pb-2">
@@ -261,14 +262,14 @@ export default function CertificatesDashboard() {
               <div className="flex gap-2 justify-end border-t border-white/5 pt-4">
                 <button
                   onClick={() => handleEdit(cert)}
-                  className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-350 hover:text-white rounded-lg transition-colors cursor-pointer focus:outline-none"
+                  className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer focus:outline-none"
                   title="Edit"
                 >
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => handleDelete(cert._id)}
-                  className="p-2 bg-red-500/10 hover:bg-red-500 text-red-405 hover:text-white rounded-lg transition-all cursor-pointer focus:outline-none"
+                  className="p-2 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-lg transition-all cursor-pointer focus:outline-none"
                   title="Delete"
                 >
                   <Trash2 className="w-4 h-4" />

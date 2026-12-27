@@ -82,7 +82,7 @@ export default function Hero({ hero, profile }: HeroProps) {
           <div className="flex flex-wrap gap-4 mb-8">
             <a
               href="#contact"
-              className="flex items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-orange-655 text-white font-bold rounded-full shadow-lg shadow-orange-500/20 transition-all duration-300 hover:-translate-y-1 text-sm"
+              className="flex items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-orange-600 text-white font-bold rounded-full shadow-lg shadow-orange-500/20 transition-all duration-300 hover:-translate-y-1 text-sm"
             >
               {hero.contactButtonText}
             </a>

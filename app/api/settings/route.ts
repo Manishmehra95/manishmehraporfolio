@@ -19,13 +19,11 @@ export async function GET() {
 export async function POST() {
   try {
     await dbConnect();
-    let settings = await Settings.findOne();
-    if (!settings) {
-      settings = await Settings.create({ theme: 'dark', visitorsCount: 1 });
-    } else {
-      settings.visitorsCount += 1;
-      await settings.save();
-    }
+    const settings = await Settings.findOneAndUpdate(
+      {},
+      { $inc: { visitorsCount: 1 }, $setOnInsert: { theme: 'dark' } },
+      { upsert: true, new: true }
+    );
     return NextResponse.json({ success: true, visitorsCount: settings.visitorsCount });
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });

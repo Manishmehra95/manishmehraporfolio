@@ -155,7 +155,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-955 flex flex-col justify-center items-center p-6 relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-6 relative overflow-hidden font-sans">
       <div className="absolute top-[10%] left-[10%] w-72 h-72 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[10%] right-[10%] w-72 h-72 bg-orange-500/10 rounded-full blur-[100px] pointer-events-none" />
 

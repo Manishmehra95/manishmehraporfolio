@@ -89,7 +89,7 @@ export default function ContactDashboard() {
               className={`p-4 rounded-xl text-sm flex items-center gap-2 ${
                 message.type === 'success'
                   ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                  : 'bg-red-500/10 border border-red-500/20 text-red-405'
+                  : 'bg-red-500/10 border border-red-500/20 text-red-400'
               }`}
             >
               {message.type === 'success' ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
@@ -134,7 +134,7 @@ export default function ContactDashboard() {
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center justify-center gap-2 px-6 py-3.5 bg-brand-orange hover:bg-orange-655 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer w-full md:w-auto focus:outline-none"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 bg-brand-orange hover:bg-orange-600 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer w-full md:w-auto focus:outline-none"
           >
             {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
             Save Changes

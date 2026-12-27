@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Please enter all fields' }, { status: 400 });
     }
 
-    const admin = await Admin.findOne({ email });
+    const admin = await Admin.findOne({ email: email.trim().toLowerCase() });
     if (!admin) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 400 });
     }

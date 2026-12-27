@@ -98,7 +98,7 @@ export default function ProfileDashboard() {
               className={`p-4 rounded-xl text-sm flex items-center gap-2 ${
                 message.type === 'success'
                   ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                  : 'bg-red-500/10 border border-red-500/20 text-red-405'
+                  : 'bg-red-500/10 border border-red-500/20 text-red-400'
               }`}
             >
               {message.type === 'success' ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}

@@ -14,8 +14,9 @@ export async function GET() {
 
     // 1. Local path handling (starts with '/')
     if (resumeUrl.startsWith('/')) {
-      const filePath = path.join(process.cwd(), 'public', resumeUrl);
-      if (fs.existsSync(filePath)) {
+      const publicDir = path.resolve(process.cwd(), 'public');
+      const filePath = path.resolve(publicDir, resumeUrl.replace(/^\/+/, ''));
+      if (filePath.startsWith(publicDir + path.sep) && fs.existsSync(filePath)) {
         const fileBuffer = fs.readFileSync(filePath);
         return new NextResponse(fileBuffer, {
           headers: {

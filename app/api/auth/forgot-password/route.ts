@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Please enter your email address' }, { status: 400 });
     }
 
-    const admin = await Admin.findOne({ email: email.toLowerCase() });
+    const admin = await Admin.findOne({ email: email.trim().toLowerCase() });
     if (!admin) {
       // Return success even if not found to prevent user enumeration security vulnerability,
       // but do not send email.
@@ -61,10 +61,11 @@ export async function POST(request: Request) {
     }
 
     // Configure SMTP nodemailer transporter
+    const smtpPort = parseInt(process.env.EMAIL_SERVER_PORT || '465', 10);
     const transporter = nodemailer.createTransport({
       host: process.env.EMAIL_SERVER_HOST || 'smtp.gmail.com',
-      port: parseInt(process.env.EMAIL_SERVER_PORT || '465'),
-      secure: process.env.EMAIL_SERVER_PORT === '465', // true for port 465
+      port: smtpPort,
+      secure: smtpPort === 465, // true for port 465
       auth: {
         user: emailUser,
         pass: emailPass,

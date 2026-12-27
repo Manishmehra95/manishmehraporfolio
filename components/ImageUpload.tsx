@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Upload, X, Loader2 } from 'lucide-react';
+import { getOptimizedImageUrl } from '@/lib/image';
 
 interface ImageUploadProps {
   value: string;
@@ -50,11 +51,12 @@ export default function ImageUpload({ value, onChange, label = 'Upload Image' }:
 
       {value ? (
         <div className="relative w-40 h-40 rounded-xl overflow-hidden border border-white/10 group bg-slate-900">
-          <img src={value} alt="Preview" className="w-full h-full object-cover" />
+          <img src={getOptimizedImageUrl(value, 400)} alt="Preview" className="w-full h-full object-cover" />
           <button
             type="button"
             onClick={handleClear}
-            className="absolute top-2 right-2 p-1.5 bg-red-650 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 focus:outline-none"
+            aria-label="Remove uploaded file"
+            className="absolute top-2 right-2 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 focus:outline-none cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

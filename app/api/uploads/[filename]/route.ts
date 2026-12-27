@@ -8,7 +8,13 @@ export async function GET(
 ) {
   try {
     const { filename } = await params;
-    const filePath = path.join(process.cwd(), 'public', 'uploads', filename);
+    const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
+    const safeFilename = path.basename(filename);
+    const filePath = path.resolve(uploadsDir, safeFilename);
+
+    if (!filePath.startsWith(uploadsDir + path.sep)) {
+      return NextResponse.json({ error: 'Invalid filename' }, { status: 400 });
+    }
 
     const fileBuffer = await readFile(filePath);
 

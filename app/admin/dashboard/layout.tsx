@@ -29,7 +29,7 @@ export default async function DashboardLayout({
   const name = profileDoc ? (profileDoc as any).name : 'Admin';
 
   return (
-    <div className="min-h-screen bg-slate-955 flex flex-col lg:flex-row font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-slate-950 flex flex-col lg:flex-row font-sans overflow-x-hidden">
       {/* Responsive Mobile Header + Sidebar */}
       <AdminSidebar name={name} />
 

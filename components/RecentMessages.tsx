@@ -59,8 +59,8 @@ export default function RecentMessages({ initialMessages }: RecentMessagesProps)
                 {msg.subject && (
                   <p className="text-xs font-semibold text-brand-blue">Subject: {msg.subject}</p>
                 )}
-                <p className="text-sm text-slate-350 whitespace-pre-line">{msg.message}</p>
-                <div className="text-[10px] text-slate-550 flex items-center gap-1.5 pt-1">
+                <p className="text-sm text-slate-300 whitespace-pre-line">{msg.message}</p>
+                <div className="text-[10px] text-slate-500 flex items-center gap-1.5 pt-1">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{new Date(msg.createdAt).toLocaleString()}</span>
                 </div>

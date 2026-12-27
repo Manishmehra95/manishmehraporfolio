@@ -137,7 +137,7 @@ export default function ExperienceDashboard() {
           className={`p-4 rounded-xl text-sm flex items-center gap-2 max-w-4xl ${
             message.type === 'success'
               ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-              : 'bg-red-500/10 border border-red-500/20 text-red-405'
+              : 'bg-red-500/10 border border-red-500/20 text-red-400'
           }`}
         >
           {message.type === 'success' ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
@@ -210,7 +210,7 @@ export default function ExperienceDashboard() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-orange-655 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer focus:outline-none"
+                className="flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-orange-600 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer focus:outline-none"
               >
                 {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                 {editingId ? 'Update Experience' : 'Save Experience'}
@@ -243,14 +243,14 @@ export default function ExperienceDashboard() {
             <div className="flex gap-2 shrink-0">
               <button
                 onClick={() => handleEdit(exp)}
-                className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-350 hover:text-white rounded-lg transition-colors cursor-pointer focus:outline-none"
+                className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer focus:outline-none"
                 title="Edit"
               >
                 <Edit2 className="w-4 h-4" />
               </button>
               <button
                 onClick={() => handleDelete(exp._id)}
-                className="p-2 bg-red-500/10 hover:bg-red-500 text-red-405 hover:text-white rounded-lg transition-all cursor-pointer focus:outline-none"
+                className="p-2 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-lg transition-all cursor-pointer focus:outline-none"
                 title="Delete"
               >
                 <Trash2 className="w-4 h-4" />

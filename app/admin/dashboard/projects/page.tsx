@@ -7,6 +7,7 @@ import * as z from 'zod';
 import { AlertCircle, CheckCircle2, Loader2, Plus, Edit2, Trash2, X, Save } from 'lucide-react';
 import { IProject } from '@/types';
 import ImageUpload from '@/components/ImageUpload';
+import { getOptimizedImageUrl } from '@/lib/image';
 
 const projectSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -159,7 +160,7 @@ export default function ProjectsDashboard() {
           className={`p-4 rounded-xl text-sm flex items-center gap-2 max-w-4xl ${
             message.type === 'success'
               ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-              : 'bg-red-500/10 border border-red-500/20 text-red-455'
+              : 'bg-red-500/10 border border-red-500/20 text-red-400'
           }`}
         >
           {message.type === 'success' ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
@@ -245,7 +246,7 @@ export default function ProjectsDashboard() {
             <div className="pt-4 border-t border-white/5">
               <ImageUpload
                 value={image || ''}
-                onChange={(url) => setValue('image', url)}
+                onChange={(url) => setValue('image', url, { shouldValidate: true })}
                 label="Project Thumbnail Image"
               />
               {errors.image && <span className="text-xs text-rose-500 block mt-1">{errors.image.message}</span>}
@@ -255,7 +256,7 @@ export default function ProjectsDashboard() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-orange-655 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer focus:outline-none"
+                className="flex items-center gap-2 px-6 py-3 bg-brand-orange hover:bg-orange-600 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold rounded-xl transition-all cursor-pointer focus:outline-none"
               >
                 {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                 {editingId ? 'Update Project' : 'Save Project'}
@@ -277,7 +278,7 @@ export default function ProjectsDashboard() {
         {projects.map((project) => (
           <div key={project._id} className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
             <div className="aspect-video bg-slate-900 border-b border-white/5 relative">
-              <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+              <img src={getOptimizedImageUrl(project.image, 600)} alt={project.title} className="w-full h-full object-cover" />
             </div>
 
             <div className="p-6 flex-1 flex flex-col justify-between">
@@ -286,7 +287,7 @@ export default function ProjectsDashboard() {
                 <p className="text-xs text-slate-400 mb-4 line-clamp-2">{project.description}</p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {project.technologies.map((t) => (
-                    <span key={t} className="text-[10px] bg-slate-900 border border-white/5 text-slate-350 px-2.5 py-0.5 rounded-full">
+                    <span key={t} className="text-[10px] bg-slate-900 border border-white/5 text-slate-300 px-2.5 py-0.5 rounded-full">
                       {t}
                     </span>
                   ))}
@@ -296,14 +297,14 @@ export default function ProjectsDashboard() {
               <div className="flex gap-2 justify-end border-t border-white/5 pt-4">
                 <button
                   onClick={() => handleEdit(project)}
-                  className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-350 hover:text-white rounded-lg transition-colors cursor-pointer focus:outline-none"
+                  className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer focus:outline-none"
                   title="Edit"
                 >
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => handleDelete(project._id)}
-                  className="p-2 bg-red-500/10 hover:bg-red-500 text-red-405 hover:text-white rounded-lg transition-all cursor-pointer focus:outline-none"
+                  className="p-2 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-lg transition-all cursor-pointer focus:outline-none"
                   title="Delete"
                 >
                   <Trash2 className="w-4 h-4" />

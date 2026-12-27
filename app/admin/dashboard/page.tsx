@@ -64,7 +64,7 @@ export default async function DashboardHome() {
             <Eye className="w-6 h-6 text-brand-orange" />
           </div>
           <div>
-            <span className="text-xs text-slate-450 block font-semibold">Total Views</span>
+            <span className="text-xs text-slate-400 block font-semibold">Total Views</span>
             <span className="text-2xl font-bold text-white">{stats.visitorsCount}</span>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default async function DashboardHome() {
             <Layers className="w-6 h-6 text-brand-blue" />
           </div>
           <div>
-            <span className="text-xs text-slate-455 block font-semibold">Total Projects</span>
+            <span className="text-xs text-slate-400 block font-semibold">Total Projects</span>
             <span className="text-2xl font-bold text-white">{stats.projectsCount}</span>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default async function DashboardHome() {
             <Award className="w-6 h-6 text-purple-400" />
           </div>
           <div>
-            <span className="text-xs text-slate-456 block font-semibold">Certificates</span>
+            <span className="text-xs text-slate-400 block font-semibold">Certificates</span>
             <span className="text-2xl font-bold text-white">{stats.certificatesCount}</span>
           </div>
         </div>
@@ -94,10 +94,10 @@ export default async function DashboardHome() {
         {/* Skills */}
         <div className="glass-card p-6 rounded-2xl flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-            <Sparkles className="w-6 h-6 text-emerald-450" />
+            <Sparkles className="w-6 h-6 text-emerald-400" />
           </div>
           <div>
-            <span className="text-xs text-slate-457 block font-semibold">Total Skills</span>
+            <span className="text-xs text-slate-400 block font-semibold">Total Skills</span>
             <span className="text-2xl font-bold text-white">{stats.skillsCount}</span>
           </div>
         </div>
